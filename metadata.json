@@ -1,0 +1,6 @@
+{
+  "name": "Mystery Boxes",
+  "description": "A tap-to-open royal gift box coin game with fifteen mystery boxes and smooth reveal animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

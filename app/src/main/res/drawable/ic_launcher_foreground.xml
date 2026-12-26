@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle dark base shadow under the gift box -->
+    <path
+        android:fillColor="#44000000"
+        android:pathData="M30,78 C30,75 78,75 78,78 C78,81 30,81 30,78 Z" />
+
+    <!-- Gift box body (left & right halves around central ribbon) -->
+    <path
+        android:fillColor="#FFFFD35A"
+        android:pathData="M32,50 L50,50 L50,76 L35,76 C33.3,76 32,74.7 32,73 Z" />
+    <path
+        android:fillColor="#FFFFC43D"
+        android:pathData="M58,50 L76,50 L76,73 C76,74.7 74.7,76 73,76 L58,76 Z" />
+
+    <!-- Gift box lid (left & right halves) -->
+    <path
+        android:fillColor="#FFFFE28A"
+        android:pathData="M29,40 C29,38.3 30.3,37 32,37 L50,37 L50,47 L29,47 Z" />
+    <path
+        android:fillColor="#FFFFD35A"
+        android:pathData="M58,37 L76,37 C77.7,37 79,38.3 79,40 L79,47 L58,47 Z" />
+
+    <!-- Deep crimson satin center vertical ribbon -->
+    <path
+        android:fillColor="#FFB5173A"
+        android:pathData="M50,37 L58,37 L58,76 L50,76 Z" />
+
+    <!-- Ribbon bow loops on top -->
+    <path
+        android:fillColor="#FFFFD35A"
+        android:pathData="M54,37 C46,37 37,35 37,29 C37,24.5 41.5,22 45.5,24 C49.5,26 52.5,32 54,37 Z" />
+    <path
+        android:fillColor="#FFFFE28A"
+        android:pathData="M54,37 C62,37 71,35 71,29 C71,24.5 66.5,22 62.5,24 C58.5,26 55.5,32 54,37 Z" />
+    <!-- Bow inner cutouts -->
+    <path
+        android:fillColor="#FF7A0E22"
+        android:pathData="M50,34 C46.2,34 41.8,32.5 41.8,29.5 C41.8,27.5 43.8,26.8 45.5,27.8 C47.5,29 49.2,31.5 50,34 Z" />
+    <path
+        android:fillColor="#FF7A0E22"
+        android:pathData="M58,34 C61.8,34 66.2,32.5 66.2,29.5 C66.2,27.5 64.2,26.8 62.5,27.8 C60.5,29 58.8,31.5 58,34 Z" />
+
+    <!-- Bow knot -->
+    <path
+        android:fillColor="#FFFFF0B8"
+        android:pathData="M51,32 C51,30.3 52.3,29 54,29 C55.7,29 57,30.3 57,32 L57,37 L51,37 Z" />
+
+    <!-- Small golden sparkle top-right -->
+    <path
+        android:fillColor="#FFFFF6DC"
+        android:pathData="M78,22 L79.5,26.5 L84,28 L79.5,29.5 L78,34 L76.5,29.5 L72,28 L76.5,26.5 Z" />
+</vector>

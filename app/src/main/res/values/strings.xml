@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Mystery Boxes</string>
+    <string name="game_title">MYSTERY BOXES</string>
+    <string name="stepper_question">Kitne boxes open karne hain?</string>
+    <string name="action_decrease_count">Kam karein</string>
+    <string name="action_increase_count">Zyada karein</string>
+    <string name="action_reset">RESET</string>
+    <string name="box_content_desc">Box %1$d</string>
+    <string name="box_opened_content_desc">Box %1$d opened: %2$s</string>
+    <string name="stat_coins_label">Coins</string>
+    <string name="stat_opened_label">Opened</string>
+    <string name="stat_opened_value">%1$d / %2$d</string>
+    <string name="latest_prize_label">Last Prize</string>
+    <string name="tap_hint">Tap any box to reveal</string>
+    <string name="all_opened_hint">All boxes opened — tap Reset</string>
+    <string name="stepper_locked_hint">Locked until reset</string>
+</resources>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mystery Boxes</title>
+<meta name="claude:search" content="A tap to open coin game with fifteen closed gift boxes. Tap one box to reveal the result. Works on phones and desktop.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* title, 3x5 grid of boxes, result, button */
+:root{color-scheme:dark;--bg:#3a0610;--bg2:#8a1022;--gold:#ffd35a;--gold2:#b57a12;--text:#fff6dc}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 35%,var(--bg2),var(--bg) 75%) var(--bg);color:var(--text);font-family:Georgia,serif;text-align:center}
+main{display:flex;flex-direction:column;align-items:center;gap:14px;padding-block:18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0;color:var(--gold);letter-spacing:3px;font-size:1.8rem}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,440px)}
+.box{display:flex;align-items:center;justify-content:center;height:clamp(52px,10vh,84px);border-radius:12px;border:3px solid var(--gold2);background:var(--c);font-weight:bold;font-size:1.05rem;opacity:.75;transition:transform .1s,opacity .1s}
+.box.on{opacity:1;border-color:#fff;transform:scale(1.08);box-shadow:0 0 22px var(--gold)}
+.box.win{animation:blink .5s 4}
+@keyframes blink{50%{background:var(--gold);color:#3a0610}}
+@media (prefers-reduced-motion:reduce){.box.win{animation:none}}
+#result{min-height:2rem;margin:0;font-size:1.4rem;font-weight:bold}
+button{font:bold 1.4rem Georgia,serif;letter-spacing:2px;padding:13px 60px;border:0;border-radius:40px;background:linear-gradient(var(--gold),var(--gold2));color:#3a0610;cursor:pointer;box-shadow:0 5px 0 #6b4406}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.box{width:100%;padding:0;color:var(--text);font:bold 1.7rem Georgia,serif;letter-spacing:0;box-shadow:none;opacity:1;background:linear-gradient(#b5173a,#6d0b22)}
+button.box.open{opacity:1;background:var(--c);border-color:#fff;font-size:1.05rem;cursor:default}
+button.box.last{box-shadow:0 0 22px var(--gold)}
+button.box{position:relative}
+button.box small{position:absolute;top:4px;left:8px;font-size:.75rem;opacity:.85}
+.stepper{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.stepper span{width:100%}
+.stepper button{width:46px;height:46px;padding:0;border-radius:50%}
+#count{min-width:2.5ch;font-size:1.6rem;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+  <h1>MYSTERY BOXES</h1>
+  <div class="stepper"><span>Kitne boxes open karne hain?</span>
+    <button id="minus" aria-label="Kam karein">−</button><output id="count">1</output><button id="plus" aria-label="Zyada karein">+</button></div>
+  <div id="grid"></div>
+  <button id="reset">RESET</button>
+  
+</main>
+<script>
+// weight = jeetne ka chance. 0 = kabhi nahi aayega.
+const PRIZES = [
+  {label:"15 Coin", weight:92/6, color:"#b5179e"},
+  {label:"300 Coin", weight:0, color:"#8d5524"},
+  {label:"5 Coin", weight:92/6, color:"#0c8599"},
+  {label:"1000 Coin", weight:0, color:"#9d0208"},
+  {label:"30 Coin", weight:8, color:"#2a9d4b"},
+  {label:"50 Coin", weight:0, color:"#e63946"},
+  {label:"Try Again", weight:92/6, color:"#212529"},
+  {label:"700 Coin", weight:0, color:"#5a6b00"},
+  {label:"8 Coin", weight:92/6, color:"#4361ee"},
+  {label:"100 Coin", weight:0, color:"#f77f00"},
+  {label:"1 Coin", weight:92/6, color:"#7b2cbf"},
+  {label:"500 Coin", weight:0, color:"#3a0ca3"},
+  {label:"10 Coin", weight:92/6, color:"#1d6fd1"},
+  {label:"150 Coin", weight:0, color:"#d6336c"},
+  {label:"800 Coin", weight:0, color:"#006d5b"}
+];
+function random() {
+  return crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
+}
+// Pehle "count" boxes chance wale inaam se, uske baad koi bhi random.
+let left = [...PRIZES];
+let opened = 0;
+const count = document.getElementById("count");
+const minus = document.getElementById("minus");
+const plus = document.getElementById("plus");
+let locked = false;
+function setCount(n) {
+  count.value = Math.min(PRIZES.length, Math.max(1, n));
+  minus.disabled = locked || Number(count.value) === 1;
+  plus.disabled = locked || Number(count.value) === PRIZES.length;
+}
+minus.addEventListener("click", () => setCount(Number(count.value) - 1));
+plus.addEventListener("click", () => setCount(Number(count.value) + 1));
+function takePrize() {
+  let pool = left.filter(p => p.weight > 0);
+  const weighted = opened < Number(count.value) && pool.length > 0;
+  if (!weighted) pool = left;
+  const w = p => weighted ? p.weight : 1;
+  let n = random() * pool.reduce((s, p) => s + w(p), 0);
+  const prize = pool.find(p => (n -= w(p)) < 0);
+  left.splice(left.indexOf(prize), 1);
+  opened++;
+  locked = true;
+  setCount(Number(count.value));
+  return prize;
+}
+function reset() {
+  left = [...PRIZES];
+  opened = 0;
+  locked = false;
+  setCount(Number(count.value));
+  const nums = PRIZES.map((_, i) => i + 1);
+  const grid = document.getElementById("grid");
+  grid.replaceChildren(...nums.map(n => {
+    const d = document.createElement("button");
+    d.className = "box"; d.innerHTML = `🎁<small>${n}</small>`;
+    d.setAttribute("aria-label", "Box " + n);
+    d.addEventListener("click", () => open(d));
+    return d;
+  }));
+}
+// Reset par boxes ek ek kar ke ghoomte hain.
+function animateReset() {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  [...document.getElementById("grid").children].forEach((d, i) => d.animate(
+    calm ? [{opacity: 0}, {opacity: 1}]
+         : [{transform: "rotateY(90deg) scale(.4)", opacity: 0},
+            {transform: "rotateY(0) scale(1.12)", opacity: 1, offset: .75},
+            {transform: "none", opacity: 1}],
+    {duration: 450, delay: calm ? 0 : i * 50, easing: "ease-out", fill: "backwards"}));
+}
+document.getElementById("reset").addEventListener("click", () => { reset(); animateReset(); });
+reset();
+function open(d) {
+  const p = takePrize();
+  document.querySelector(".box.last")?.classList.remove("last");
+  d.disabled = true;
+  d.style.setProperty("--c", p.color);
+  d.classList.add("open", "last");
+  d.textContent = p.label;
+  d.removeAttribute("aria-label");
+}
+</script>
+</body>
+</html>
